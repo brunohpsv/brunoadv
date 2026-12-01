@@ -90,6 +90,67 @@
   animation: marqueeScroll 30s linear infinite;
 }
 
+@keyframes panelBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes specialtyFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes specialtyFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.panel-backdrop {
+  animation: panelBackdropIn 250ms ease-out both;
+}
+
+.panel-enter {
+  background: rgb(18 18 18 / 72%);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  animation: panelEnter 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.specialty-from-right {
+  animation: specialtyFromRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.specialty-from-left {
+  animation: specialtyFromLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-fade-in,
   .anim-rise-in,
@@ -102,5 +163,12 @@
   .marquee {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .panel-backdrop,
+  .panel-enter,
+  .specialty-from-right,
+  .specialty-from-left {
+    animation-duration: 0.01ms !important;
   }
 }
