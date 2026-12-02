@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { StudyQuiz } from './components/StudyQuiz';
 
 const BG_IMAGE_URL =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260729_022513_486985a2-ac8c-4278-91a8-071dcd9fcaff.png&w=1280&q=85';
@@ -37,59 +38,6 @@ const SPECIALTIES = [
     title: 'Direito Agrário',
     description:
       'Relações jurídicas do campo, propriedade rural, contratos agrários e função social da terra.',
-  },
-] as const;
-
-const STUDY_GROUPS = [
-  {
-    title: 'Fundamentos',
-    disciplines: [
-      'Introdução ao Estudo do Direito',
-      'Teoria Geral do Direito',
-      'Filosofia do Direito',
-      'Sociologia Jurídica',
-    ],
-  },
-  {
-    title: 'Direito Público',
-    disciplines: [
-      'Direito Constitucional',
-      'Direito Administrativo',
-      'Direito Tributário',
-      'Direito Financeiro',
-      'Direito Ambiental',
-    ],
-  },
-  {
-    title: 'Relações privadas',
-    disciplines: [
-      'Direito Civil',
-      'Direito Empresarial',
-      'Direito do Consumidor',
-      'Direito Agrário',
-      'Propriedade Intelectual',
-    ],
-  },
-  {
-    title: 'Justiça e processo',
-    disciplines: [
-      'Direito Penal',
-      'Processo Penal',
-      'Processo Civil',
-      'Direito do Trabalho',
-      'Processo do Trabalho',
-    ],
-  },
-  {
-    title: 'Direitos e sociedade',
-    disciplines: [
-      'Direito Digital e Proteção de Dados',
-      'Direitos Humanos',
-      'Direito Internacional Público e Privado',
-      'Direito Previdenciário',
-      'Direito Eleitoral',
-      'Criminologia',
-    ],
   },
 ] as const;
 
@@ -304,12 +252,20 @@ export default function App() {
       </main>
 
       {activePanel && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4 py-6 sm:px-8">
+        <div
+          className={`fixed inset-0 z-[60] flex items-center justify-center ${
+            activePanel === 'studies' ? '' : 'px-4 py-6 sm:px-8'
+          }`}
+        >
           <button
             type="button"
             onClick={() => setActivePanel(null)}
             aria-label="Fechar painel"
-            className="panel-backdrop absolute inset-0 bg-black/70 backdrop-blur-md"
+            className={`panel-backdrop absolute inset-0 ${
+              activePanel === 'studies'
+                ? 'bg-white'
+                : 'bg-black/70 backdrop-blur-md'
+            }`}
           />
 
           <section
@@ -318,19 +274,23 @@ export default function App() {
             aria-labelledby="panel-title"
             ref={panelRef}
             tabIndex={-1}
-            className={`glass-panel panel-enter relative w-full overflow-y-auto rounded-2xl border border-white/20 text-cream shadow-2xl shadow-black/50 ${
-              activePanel === 'history'
-                ? 'max-w-3xl'
-                : activePanel === 'specialties'
-                  ? 'max-w-5xl'
-                  : 'max-w-5xl'
-            }`}
+            className={
+              activePanel === 'studies'
+                ? 'study-fullscreen-panel relative h-[100dvh] w-full overflow-y-auto bg-white text-neutral-900'
+                : `glass-panel panel-enter relative w-full overflow-y-auto rounded-2xl border border-white/20 text-cream shadow-2xl shadow-black/50 ${
+                    activePanel === 'history' ? 'max-w-3xl' : 'max-w-5xl'
+                  }`
+            }
           >
             <button
               type="button"
               onClick={() => setActivePanel(null)}
               aria-label="Fechar painel"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20 text-cream transition-colors hover:bg-white/15 sm:right-6 sm:top-6"
+              className={`absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border transition-colors sm:right-6 sm:top-6 ${
+                activePanel === 'studies'
+                  ? 'border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-100'
+                  : 'border-white/20 bg-black/20 text-cream hover:bg-white/15'
+              }`}
             >
               <X size={22} strokeWidth={1.5} />
             </button>
@@ -459,38 +419,22 @@ export default function App() {
             )}
 
             {activePanel === 'studies' && (
-              <div className="max-h-[88dvh] overflow-y-auto p-7 pr-16 sm:p-10 sm:pr-20">
-                <p className="mb-3 text-xs uppercase tracking-[0.24em] text-cream/60">
+              <div className="min-h-full p-6 pt-20 sm:p-10 sm:pt-14">
+                <p className="mb-3 text-xs uppercase tracking-[0.24em] text-neutral-500">
                   Formação contínua
                 </p>
                 <h1
                   id="panel-title"
-                  className="mb-3 text-3xl font-medium sm:text-5xl"
+                  className="mb-3 text-3xl font-medium text-neutral-950 sm:text-5xl"
                 >
                   Estudos do Direito
                 </h1>
-                <p className="mb-8 max-w-3xl text-sm leading-relaxed text-cream/70 sm:text-base">
+                <p className="mb-8 max-w-3xl text-sm leading-relaxed text-neutral-600 sm:text-base">
                   Um panorama de disciplinas e campos jurídicos que ajudam a
                   compreender o Direito e suas relações com a sociedade.
                 </p>
 
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {STUDY_GROUPS.map((group) => (
-                    <article
-                      key={group.title}
-                      className="rounded-xl border border-white/10 bg-white/[0.06] p-5"
-                    >
-                      <h2 className="mb-3 text-lg font-medium text-cream">
-                        {group.title}
-                      </h2>
-                      <ul className="space-y-2 text-sm leading-relaxed text-cream/70">
-                        {group.disciplines.map((discipline) => (
-                          <li key={discipline}>{discipline}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
+                <StudyQuiz />
               </div>
             )}
           </section>
