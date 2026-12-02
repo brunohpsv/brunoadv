@@ -366,8 +366,19 @@ export function StudyQuiz() {
               aria-pressed={isSelected}
               className={`flex w-full items-start gap-3 rounded-lg border border-neutral-200 bg-white p-3 text-left text-sm leading-relaxed text-neutral-800 transition-colors hover:border-neutral-400 disabled:cursor-default sm:p-4 ${isSelected && !hasAnswered ? 'border-neutral-900 bg-neutral-50 text-neutral-950' : ''} ${resultStyle}`}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-xs">
-                {String.fromCharCode(65 + index)}
+              <span
+                className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs ${isSelected && !hasAnswered ? 'border-blue-500' : 'border-neutral-300'}`}
+              >
+                <span className={isSelected && !hasAnswered ? 'text-blue-200' : ''}>
+                  {String.fromCharCode(65 + index)}
+                </span>
+                {isSelected && !hasAnswered && (
+                  <X
+                    className="absolute text-blue-600"
+                    size={15}
+                    aria-hidden="true"
+                  />
+                )}
               </span>
               <span className="flex-1">{option}</span>
               {hasAnswered && isCorrect && (
